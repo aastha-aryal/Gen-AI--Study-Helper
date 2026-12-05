@@ -14,6 +14,9 @@ st.write("Upload your notes in the sidebar, then choose what you want to do.")
 
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
+import streamlit as st
+
+api_key = st.secrets["GEMINI_API_KEY"]
 
 # If deployed on Streamlit Cloud
 if not api_key:
