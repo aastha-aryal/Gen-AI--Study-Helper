@@ -82,7 +82,10 @@ Notes:
 {notes}"""
 
 if not api_key:
-    st.error("No GEMINI_API_KEY found. Add it to a .env.")
+    st.error(
+        "No GEMINI_API_KEY found. On Streamlit Cloud, add it under "
+        "Settings > Secrets. When running locally, add it to a .env file."
+    )
     st.stop()
 
 # ---------------------------------------------------------------

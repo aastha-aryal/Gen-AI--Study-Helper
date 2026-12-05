@@ -105,7 +105,7 @@ disappear when the app restarts. Upload them again if needed.
 | Problem | Fix |
 |---------|-----|
 | `streamlit` is not recognized | Use `python -m streamlit run chatbot.py` |
-| "No GEMINI_API_KEY found" | Check the `.env` file name and that the key is on one line |
+| "No GEMINI_API_KEY found" | Locally: check the `.env` file name and that the key is on one line. Deployed: add the key under **Settings > Secrets** |
 | Gemini API error | Check the key is valid and you have not reached the free usage limit |
 | Model not found error | Set `GEMINI_MODEL` in `.env` to a model available to you |
 | Answers ignore my notes | Click **Add to database** after uploading, and separate ideas with blank lines |
