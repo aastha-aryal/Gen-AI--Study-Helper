@@ -14,16 +14,17 @@ st.write("Upload your notes in the sidebar, then choose what you want to do.")
 
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
-import streamlit as st
 
-api_key = st.secrets["GEMINI_API_KEY"]
-
-# If deployed on Streamlit Cloud
+# Fall back to Streamlit secrets (e.g. when deployed on Streamlit Cloud)
 if not api_key:
     try:
         api_key = st.secrets["GEMINI_API_KEY"]
-    except Exception:
+    except (FileNotFoundError, KeyError):
         api_key = None
+
+if not api_key:
+    st.error("GEMINI_API_KEY is missing. Add it to your .env file or Streamlit secrets.")
+    st.stop()
 
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
